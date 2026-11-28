@@ -204,10 +204,9 @@ body { -webkit-user-select: none; user-select: none; }
 .spotify-box {
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem;
   padding: .4rem .6rem .4rem .4rem; margin: 0; min-width: 0;
-  background: #2b2c30; border: 2px dashed #5d5e65; border-radius: 6px;
+  background: transparent; border: 2px solid transparent; border-radius: 6px;
 }
-.spotify-box:focus-within { border-color: var(--red); }
-.spotify-box:focus-within .dz-tile { color: #fff; }
+.spotify-box .dz-tile { color: #fff; }
 .sp-row { display: flex; gap: .5rem; min-width: 0; }
 .sp-input { flex: 1; min-width: 0; padding: .3rem .55rem; font-size: 1rem; }
 .sp-btn { cursor: pointer; color: var(--text); font-family: var(--font-ui); }
@@ -278,7 +277,9 @@ html { scroll-behavior: smooth; }
 .download:hover { filter: brightness(1.25); }
 .download:active { border-color: rgba(0,0,0,.55) rgba(255,255,255,.25) rgba(255,255,255,.25) rgba(0,0,0,.55); transform: translateY(1px); }
 
-:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, .code-box textarea:focus, .search:focus { outline: none; border-color: var(--red); }
+.titlebar :focus-visible { outline-color: #fff; }
 
 .search-row { display: flex; gap: 8px; flex: none; }
 .search {
@@ -1074,7 +1075,8 @@ const TITLE_ALIASES = {
 
 function forMatch(text) {
   return String(text).toLowerCase()
-    .replace(/[([][^)\]]*(feat\.?|ft\.|soundtrack|ultrakill|\bost\b|remaster)[^)\]]*[)\]]/g, " ")
+    .replace(/\s[-–—]\s(from|remaster|remastered|live|mono|stereo)\b.*$/, "")
+    .replace(/[([][^)\]]*(feat\.?|ft\.|soundtrack|ultrakill|\bost\b|remaster|\bfrom\b)[^)\]]*[)\]]/g, " ")
     .replace(/[-–—]/g, " ")
     .replace(/[.,:;!?'"()[\]&‘’“”]/g, "")
     .replace(/\s+/g, " ").trim();
@@ -1092,8 +1094,19 @@ SONGS.forEach(song => {
   });
 });
 
+const ANY_ARTIST = [
+  { name: "Debussy: Clair de Lune", test: t => /\bclaire? de lune\b/.test(t) },
+  { name: 'Bach: BWV 639 "I call to you, Lord Jesus Christ"', test: t => /\b(i call to you lord jesus christ|ich ruf zu dir herr jesu christ|bwv 639)\b/.test(t) },
+  { name: "Beethoven: 7th Symphony, 2nd Movement: Allegretto", test: t => /\b(symphony no 7|7th symphony|symphony 7)\b/.test(t) && /\ballegretto\b/.test(t) },
+  { name: "Take Care (Were You Foolin')", test: t => /\bwere you foolin(g)?\b/.test(t) },
+].map(m => ({ ...m, song: SONGS.find(s => s.name === m.name) }));
+ANY_ARTIST.forEach(m => { if (!m.song) throw new Error("Unknown song in ANY_ARTIST: " + m.name); });
+
 function matchTrack(track) {
-  const options = MATCH_TABLE.get(forMatch(track.title));
+  const title = forMatch(track.title);
+  const loose = ANY_ARTIST.find(m => m.test(title));
+  if (loose) return loose.song;
+  const options = MATCH_TABLE.get(title);
   if (!options) return null;
   const trackArtists = String(track.artist || "").split(/\s*,\s*/).map(forMatch);
   const hit = options.find(o => o.artists.some(a => trackArtists.includes(a)));
