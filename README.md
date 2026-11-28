@@ -4,12 +4,14 @@ Build your ULTRAKILL Cyber Grind playlist in the browser instead of the in-game 
 
 **Use it here: [cybergrindplaylist.online](https://cybergrindplaylist.online/)**
 
+![CyberGrindPlaylistBuilderOS 2.0](preview.png)
 
 ## What it does
 
-Picking songs in the Cyber Grind's playlist menu works, but it's slow. This site lets you pick from all 82 built-in songs, put them in the order you want, and download a ready-made `slot1.json` that the game loads.
+Picking songs in the Cyber Grind's playlist menu works, but it's slow. This site lets you pick from all 83 built-in songs, put them in the order you want, and download a ready-made `slot1.json` that the game loads.
 
 - Click or drag songs from the library into your playlist
+- Songs are sorted into the same folders as in the game, with the level each one is from, and you can add a whole folder at once
 - Drag songs to reorder them, on PC or phone (press and hold on mobile)
 - Shuffle and repeat, just like in the game
 - Import your current `slot1.json` to edit it, custom songs included
@@ -50,7 +52,7 @@ The game stores your playlist in `slot1.json`. Each built-in song is saved as a 
 }
 ```
 
-The IDs aren't listed anywhere official, so all 82 were matched to their song names by hand. They're the same for every player.
+The IDs aren't listed anywhere official, so all 83 were matched to their song names by hand, and the names were checked against the in-game playlist menu. They're the same for every player.
 
 The whole site is one HTML file with no build step and no backend, hosted on GitHub Pages.
 
