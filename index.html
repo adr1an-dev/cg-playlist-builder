@@ -78,6 +78,8 @@ body { margin: 0; }
 .help-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2rem; align-items: start; }
 @media (max-width: 860px) { .help-cols { grid-template-columns: 1fr; } }
 .help h3 { font-family: var(--font-title); font-weight: 400; font-size: 1.5rem; letter-spacing: .03em; margin: 0 0 .5rem; color: #fff; }
+.grooves { display: flex; align-items: flex-end; gap: .5rem; margin: 1rem 0 0 1.4rem; }
+.groove { display: block; width: 160px; max-width: 45%; height: auto; mix-blend-mode: lighten; }
 .help ol { margin: 0; padding-left: 1.4rem; display: grid; gap: .45rem; }
 .help p { margin: 0; }
 .help code { font-family: var(--font-num); font-size: 1.15rem; color: #fff; }
@@ -567,12 +569,16 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
         <div>
           <h3>How to use it</h3>
           <ol>
-            <li>Click songs in the library to add them. Drag them in the playlist to change the order.</li>
+            <li>Build your playlist: click or drag songs from the library, use <b>Add all</b> on a folder, paste a Spotify playlist or album link, or import your current <code>slot1.json</code>. Drag songs in the playlist to change the order.</li>
             <li>Click <b>Download slot1.json</b>.</li>
             <li>Keep a copy of your old <code>slot1.json</code>, just in case.</li>
             <li>Put the new file in the Playlists folder, replacing the old one. On a standard Steam install it's here:<span class="path-box"><code>C:\<wbr>Program Files (x86)\<wbr>Steam\<wbr>steamapps\<wbr>common\<wbr>ULTRAKILL\<wbr>Preferences\<wbr>Playlists</code><button class="path-copy" type="button" data-copy-path>Copy path</button></span><span class="path-tip">Paste it into File Explorer's address bar to jump straight there. Installed somewhere else? In Steam, right-click ULTRAKILL, choose Manage, then Browse local files, and open Preferences, then Playlists.</span></li>
-            <li>Open the Cyber Grind and your playlist is ready.</li>
+            <li>Jam it out!</li>
           </ol>
+          <div class="grooves">
+            <img class="groove" src="minos-groove.gif" width="295" height="320" alt="Minos Prime dancing" loading="lazy">
+            <img class="groove" src="v1-groove.gif" width="180" height="180" alt="V1 doing the griddy" loading="lazy">
+          </div>
         </div>
         <div>
           <h3>FAQ</h3>
