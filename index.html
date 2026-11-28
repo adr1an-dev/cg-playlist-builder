@@ -595,7 +595,7 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
             </details>
             <details>
               <summary>How does the Spotify import work?</summary>
-              <p>In Spotify, open a playlist or album, click Share, then Copy link, and paste it into the Spotify box. The site picks out the songs from the ULTRAKILL soundtrack and skips everything else. The playlist has to be public.</p>
+              <p>In Spotify, open a playlist or album, click Share, then Copy link, and paste it into the Spotify box. The site picks out the songs from the ULTRAKILL soundtrack and skips everything else. The playlist has to be public, and only its first 100 songs are checked.</p>
             </details>
             <details>
               <summary>Will it remember my playlist?</summary>
@@ -1179,6 +1179,9 @@ function modalKeys(e) {
 function openSpotifyModal(found, data) {
   const name = data.name || (data.type === "album" ? "that album" : "that playlist");
   const total = data.tracks.length;
+  // Spotify's embed page only lists the first 100 tracks of a playlist.
+  const capped = data.type === "playlist" && total >= 100;
+  const capNote = capped ? "Spotify only lets this site read the first 100 songs of a playlist, so songs after that weren't checked." : "";
   const fresh = found.filter(s => !playlist.includes(s.code));
   const summary = $("sp-summary");
   summary.replaceChildren();
@@ -1187,12 +1190,12 @@ function openSpotifyModal(found, data) {
 
   if (!found.length) {
     summary.textContent = `No ULTRAKILL songs found in "${name}".`;
-    $("sp-note").textContent = "Only songs from the game's soundtrack can be imported.";
+    $("sp-note").textContent = capNote || "Only songs from the game's soundtrack can be imported.";
     list.hidden = true;
   } else {
     const b = document.createElement("b");
     b.textContent = found.length;
-    summary.append("Found ", b, ` ULTRAKILL song${found.length === 1 ? "" : "s"} in "${name}"`, ` (out of ${total}).`);
+    summary.append("Found ", b, ` ULTRAKILL song${found.length === 1 ? "" : "s"} in "${name}"`, capped ? ` (checked the first ${total}).` : ` (out of ${total}).`);
     found.forEach(song => {
       const li = songRow({ name: song.name, iconId: "i-note", meta: song.level });
       if (playlist.includes(song.code)) li.classList.add("added");
@@ -1201,14 +1204,19 @@ function openSpotifyModal(found, data) {
     list.hidden = false;
     list.scrollTop = 0;
     const already = found.length - fresh.length;
-    $("sp-note").textContent = playlist.length && already
-      ? `${already} of them ${already === 1 ? "is" : "are"} already in your playlist, so Add skips ${already === 1 ? "it" : "them"}.`
-      : "";
+    $("sp-note").textContent = [
+      !playlist.length || !already ? ""
+        : !fresh.length ? `${found.length === 1 ? "It's" : `All ${found.length} are`} already in your playlist, so there's nothing new to add. Replace playlist swaps your playlist for ${found.length === 1 ? "this song" : "these songs"}.`
+        : `${already} of them ${already === 1 ? "is" : "are"} already in your playlist, so Add skips ${already === 1 ? "it" : "them"}.`,
+      capNote,
+    ].filter(Boolean).join(" ");
   }
 
   const hasPlaylist = playlist.length > 0;
   $("sp-add").hidden = !found.length || (hasPlaylist && !fresh.length);
   $("sp-replace").hidden = !found.length || !hasPlaylist;
+  // Replace becomes the red main button when Add isn't shown.
+  $("sp-replace").classList.toggle("modal-primary", $("sp-add").hidden);
   $("sp-cancel").textContent = found.length ? "Cancel" : "OK";
 
   $("sp-add").onclick = () => {
