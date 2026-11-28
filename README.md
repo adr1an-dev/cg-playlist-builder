@@ -11,6 +11,7 @@ Build your ULTRAKILL Cyber Grind playlist in the browser instead of the in-game 
 Picking songs in the Cyber Grind's playlist menu works, but it's slow. This site lets you pick from all 83 built-in songs, put them in the order you want, and download a ready-made `slot1.json` that the game loads.
 
 - Click or drag songs from the library into your playlist
+- Paste a public Spotify playlist or album link to pull out its ULTRAKILL songs, then add them or replace your playlist
 - Songs are sorted into the same folders as in the game, with the level each one is from, and you can add a whole folder at once
 - Drag songs to reorder them, on PC or phone (press and hold on mobile)
 - Shuffle and repeat, just like in the game
@@ -54,11 +55,11 @@ The game stores your playlist in `slot1.json`. Each built-in song is saved as a 
 
 The IDs aren't listed anywhere official, so all 83 were matched to their song names by hand, and the names were checked against the in-game playlist menu. They're the same for every player.
 
-The whole site is one HTML file with no build step and no backend, hosted on GitHub Pages.
+The site is one HTML file with no build step, hosted on GitHub Pages. The Spotify import uses a small Cloudflare Worker (`cloudflare-worker.js`) that reads a public playlist's track list from Spotify's embed page. Songs are matched by title and artist.
 
 ## Privacy
 
-The site uses [GoatCounter](https://www.goatcounter.com/) to count visits and how many playlists get downloaded. It doesn't use cookies or collect personal data. Your playlist itself never leaves your browser.
+The site uses [GoatCounter](https://www.goatcounter.com/) to count visits and how many playlists get downloaded. It doesn't use cookies or collect personal data. Your playlist itself never leaves your browser. When you use the Spotify import, only the Spotify link is sent to the Worker, which keeps the playlist's track list for an hour so Spotify isn't asked again.
 
 ## Feedback
 

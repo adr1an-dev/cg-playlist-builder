@@ -198,7 +198,48 @@ body { -webkit-user-select: none; user-select: none; }
   border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
 }
 .dropzone:hover .dz-btn { background: #4a4b51; }
-@media (max-width: 480px) { .dz-btn { display: none; } }
+@media (max-width: 480px) { .dropzone .dz-btn { display: none; } }
+.import-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
+@media (max-width: 860px) { .import-row { grid-template-columns: 1fr; } }
+.spotify-box {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem;
+  padding: .4rem .6rem .4rem .4rem; margin: 0; min-width: 0;
+  background: #2b2c30; border: 2px dashed #5d5e65; border-radius: 6px;
+}
+.spotify-box:focus-within { border-color: var(--red); }
+.spotify-box:focus-within .dz-tile { color: #fff; }
+.sp-row { display: flex; gap: .5rem; min-width: 0; }
+.sp-input { flex: 1; min-width: 0; padding: .3rem .55rem; font-size: 1rem; }
+.sp-btn { cursor: pointer; color: var(--text); font-family: var(--font-ui); }
+.sp-btn:hover:not([disabled]) { background: var(--red-dark); color: #fff; }
+.sp-btn[disabled], .sp-input[disabled] { opacity: .6; cursor: progress; }
+.modal {
+  position: fixed; inset: 0; z-index: 40;
+  display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(16, 34, 43, .82);
+}
+.modal-window { width: min(560px, 100%); max-height: 100%; }
+.modal-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .8rem; min-height: 0; }
+.modal-summary { margin: 0; font-size: 1.1rem; -webkit-user-select: text; user-select: text; }
+.modal-summary b { font-family: var(--font-num); font-weight: 400; font-size: 1.35rem; color: #fff; }
+.modal-list { max-height: min(40vh, 22rem); flex: 0 1 auto; }
+.modal-list .song { cursor: default; min-height: 2.6rem; padding-block: 2px; }
+.modal-list .song .tile { width: 2.2rem; height: 2.1rem; }
+.modal-note { margin: 0; color: var(--dim); font-size: .95rem; }
+.modal-note:empty { display: none; }
+.modal-actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; }
+.btn.modal-primary { background: var(--red-dark); color: #fff; border-color: rgba(255,255,255,.25) rgba(0,0,0,.55) rgba(0,0,0,.55) rgba(255,255,255,.25); }
+.btn.modal-primary:hover { background: var(--red-dark); filter: brightness(1.25); }
+@media (max-width: 480px) {
+  .modal-actions .btn { flex: 1 1 auto; }
+  .song:not(.pl) { grid-template-columns: 2.67rem 1fr; row-gap: 0; }
+  .song:not(.pl) .tile { grid-row: span 2; }
+  .song:not(.pl) .meta { grid-column: 2; font-size: 1.05rem; }
+  .folder-toggle { font-size: 1.2rem; gap: .35rem; }
+  .folder-count { font-size: 1.1rem; }
+  .folder-add { padding: .1rem .45rem; font-size: .95rem; }
+}
 .intro b { color: var(--text); font-weight: 400; }
 .intro a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .intro a:hover { color: #fff; }
@@ -288,7 +329,8 @@ html { scroll-behavior: smooth; }
 .folder-toggle:hover { color: #fff; }
 .folder-toggle svg { flex: none; width: .85rem; height: .85rem; color: var(--dim); transition: transform .15s; }
 .folder-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
-.folder-name { overflow-wrap: anywhere; }
+.folder-name { flex: 1; min-width: 0; }
+.fn-text { margin-right: .25rem; }
 .folder-count { font-family: var(--font-num); font-size: 1.25rem; color: var(--dim); white-space: nowrap; }
 .folder-add {
   flex: none; white-space: nowrap; cursor: pointer;
@@ -421,6 +463,7 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
   <symbol id="i-file" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h7v1h1v1h1v1h1v11H3zm2 2v10h6V6H8V3zm4 0v2h1V4h-1z"/></symbol>
   <symbol id="i-library" viewBox="0 0 16 16"><path fill="currentColor" d="M1 2h3v12H1zM5 3h3v11H5zM9 2h3v3H9zm1 3h3v3h-3zm1 3h3v3h-3zm1 3h3v3h-3zM0 14h16v1H0z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 16 16"><path fill="currentColor" d="M2 5h3v1h1v1h1v1h2V7h1V6h1V5h3v2h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5V9H4V8H3V7H2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v1h-2zM7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM4 6h2v1h-2zM7 6h2v1h-2zM10 6h2v1h-2zM5 7h6v1h-6zM6 8h4v1h-4zM7 9h2v1h-2zM0 11h2v1h-2zM14 11h2v1h-2zM0 12h2v1h-2zM14 12h2v1h-2zM0 13h2v1h-2zM14 13h2v1h-2zM0 14h16v1h-16zM0 15h16v1h-16z"/></symbol>
   <symbol id="i-note" viewBox="0 0 16 16"><path fill="currentColor" d="M5 2h9v9h-1v1h-1v1H9v-1H8v-3h1V8h3v1h0V5H7v7H6v1H5v1H2v-1H1v-3h1V9h3z"/></symbol>
   <symbol id="i-grip" viewBox="0 0 16 16"><path fill="currentColor" d="M5 2h2v2H5zm4 0h2v2H9zM5 6h2v2H5zm4 0h2v2H9zm-4 4h2v2H5zm4 0h2v2H9zm-4 4h2v2H5zm4 0h2v2H9z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v1h4v2H2V2h4zM3 5h10v9h-1v1H4v-1H3zm2 2v6h1V7zm2.5 0v6h1V7zM10 7v6h1V7z"/></symbol>
@@ -438,11 +481,23 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
     <div class="window-body">
       <p class="intro">Pick songs, drag them into order, then download your slot1.json. First time here? <a href="#help">See how to use it</a>.</p>
       <input type="file" id="import-file" accept=".json,application/json" aria-label="Choose a slot1.json file">
-      <button class="dropzone" id="dropzone" type="button">
-        <span class="dz-tile"><svg width="26" height="26" aria-hidden="true"><use href="#i-file"/></svg></span>
-        <span class="dz-text"><span class="dz-title">Already have a playlist?</span><span class="dz-sub">Drop your slot1.json here to keep editing it, custom songs included.</span></span>
-        <span class="dz-btn">Open file</span>
-      </button>
+      <div class="import-row">
+        <button class="dropzone" id="dropzone" type="button">
+          <span class="dz-tile"><svg width="26" height="26" aria-hidden="true"><use href="#i-file"/></svg></span>
+          <span class="dz-text"><span class="dz-title">Already have a playlist?</span><span class="dz-sub">Drop your slot1.json here to keep editing it, custom songs included.</span></span>
+          <span class="dz-btn">Open file</span>
+        </button>
+        <form class="spotify-box" id="spotify-form" novalidate>
+          <span class="dz-tile"><svg width="26" height="26" aria-hidden="true"><use href="#i-link"/></svg></span>
+          <span class="dz-text">
+            <label class="dz-title" for="spotify-url">Got a Spotify playlist?</label>
+            <span class="sp-row">
+              <input class="search sp-input" id="spotify-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a Spotify playlist link">
+              <button class="dz-btn sp-btn" id="spotify-btn" type="submit">Import</button>
+            </span>
+          </span>
+        </form>
+      </div>
 
       <div class="panes">
 
@@ -538,6 +593,10 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
               <p>Drag your current slot1.json onto this page and your custom songs stay in, shown as "Custom" with their file name. To add new files of your own, use the in-game playlist menu.</p>
             </details>
             <details>
+              <summary>How does the Spotify import work?</summary>
+              <p>In Spotify, open a playlist or album, click Share, then Copy link, and paste it into the Spotify box. The site picks out the songs from the ULTRAKILL soundtrack and skips everything else. The playlist has to be public.</p>
+            </details>
+            <details>
               <summary>Will it remember my playlist?</summary>
               <p>Yes. Your playlist is saved in this browser, so it's still there if you refresh or come back later. Clearing your browser data removes it.</p>
             </details>
@@ -557,6 +616,21 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; po
   <div class="window">
     <div class="titlebar"><h2><svg width="32" height="32" aria-hidden="true"><use href="#i-wink"/></svg>Import</h2></div>
     <p>Drop your slot1.json to load it</p>
+  </div>
+</div>
+<div class="modal" id="sp-modal" hidden>
+  <div class="window modal-window" role="dialog" aria-modal="true" aria-labelledby="sp-title" aria-describedby="sp-summary">
+    <div class="titlebar"><h2 id="sp-title"><svg width="32" height="32" aria-hidden="true"><use href="#i-link"/></svg>Spotify import</h2></div>
+    <div class="modal-body">
+      <p class="modal-summary" id="sp-summary"></p>
+      <ul class="well modal-list" id="sp-list"></ul>
+      <p class="modal-note" id="sp-note"></p>
+      <div class="modal-actions">
+        <button class="btn" id="sp-cancel" type="button">Cancel</button>
+        <button class="btn" id="sp-replace" type="button">Replace playlist</button>
+        <button class="btn modal-primary" id="sp-add" type="button">Add to playlist</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -600,7 +674,7 @@ const SONGS = [
   [2, "Death Odyssey", "5-3", "529bfdda1fa77064b89af39108fba2ad"],
   [2, "Death Odyssey Aftermath", "5-3", "8cccfe0273af4304999db8be7870a3ed"],
   [2, "The Abyss and the Serpent", "5-4", "3337d5a0ea2e97249a9f582fcd9b44f3"],
-  [2, "Court of the Crooked Saints", "6-1", "29613eb9929a14b4785559145aecadb5"],
+  [2, "Chord of the Crooked Saints", "6-1", "29613eb9929a14b4785559145aecadb5"],
   [2, "Altars of Apostasy", "6-1", "7e42e41d5c5ceda44a95405158329d6e"],
   [2, "Hall of Sacrilegious Remains", "6-1", "d592770d2e5d54942aa92b553e4fe993"],
   [2, "Fallen Angel", "6-2", "db1664948ef05064dab4c02c63d44b76"],
@@ -654,7 +728,8 @@ function forSearch(text) {
 }
 const CLASSICAL = /^(Debussy|Bach|Beethoven):/;
 SONGS.forEach(s => {
-  const credit = s.name.includes(" - ") ? "" : CLASSICAL.test(s.name) ? "" : "Heaven Pierce Her HPH";
+  const credit = s.name.includes(" - ") || CLASSICAL.test(s.name) ? ""
+    : s.level === "Hall of Shame" ? "Hakita" : "Heaven Pierce Her HPH";
   s.search = forSearch(`${s.name} ${credit} ${s.level}`);
 });
 const BY_CODE = new Map(SONGS.map(s => [s.code, s]));
@@ -848,8 +923,8 @@ function renderLibrary() {
     const head = document.createElement("div");
     head.className = "folder-head";
     head.dataset.folder = fi;
-    head.innerHTML = `<button type="button" class="folder-toggle" aria-expanded="${open}">${icon("i-chevron", 16)}<span class="folder-name"></span><span class="folder-count"></span></button><button type="button" class="folder-add"></button>`;
-    head.querySelector(".folder-name").textContent = folderName;
+    head.innerHTML = `<button type="button" class="folder-toggle" aria-expanded="${open}">${icon("i-chevron", 16)}<span class="folder-name"><span class="fn-text"></span> <span class="folder-count"></span></span></button><button type="button" class="folder-add"></button>`;
+    head.querySelector(".fn-text").textContent = folderName;
     head.querySelector(".folder-count").textContent = `${inCount}/${all.length}`;
     const toggle = head.querySelector(".folder-toggle");
     toggle.setAttribute("aria-label", `${folderName}, ${inCount} of ${all.length} added, ${open ? "collapse" : "expand"}`);
@@ -985,6 +1060,168 @@ function readFile(file) {
 }
 
 $("dropzone").addEventListener("click", () => $("import-file").click());
+
+const SPOTIFY_WORKER = "https://cgpb-spotify.adrianstojic-dev.workers.dev/";
+
+const GAME_ARTISTS = ["heaven pierce her", "hakita"];
+const TITLE_ALIASES = {
+  "Chord of the Crooked Saints": ["Court of the Crooked Saints"],
+  "Debussy: Clair de Lune": ["Clair de Lune"],
+  'Bach: BWV 639 "I call to you, Lord Jesus Christ"': ["I call to you, Lord Jesus Christ", "BWV 639", "Ich ruf zu dir, Herr Jesu Christ"],
+  "Beethoven: 7th Symphony, 2nd Movement: Allegretto": ["Symphony No. 7, 2nd Movement: Allegretto", "7th Symphony, 2nd Movement: Allegretto"],
+  "No Devil Lived On (Shopping Ver.)": ["No Devil Lived On (Shopping Version)"],
+};
+
+function forMatch(text) {
+  return String(text).toLowerCase()
+    .replace(/[([][^)\]]*(feat\.?|ft\.|soundtrack|ultrakill|\bost\b|remaster)[^)\]]*[)\]]/g, " ")
+    .replace(/[-–—]/g, " ")
+    .replace(/[.,:;!?'"()[\]&‘’“”]/g, "")
+    .replace(/\s+/g, " ").trim();
+}
+
+const MATCH_TABLE = new Map();
+SONGS.forEach(song => {
+  const cut = song.name.indexOf(" - ");
+  const title = cut === -1 ? song.name : song.name.slice(cut + 3);
+  const artists = cut === -1 ? GAME_ARTISTS : [forMatch(song.name.slice(0, cut))];
+  [title, ...(TITLE_ALIASES[song.name] || [])].forEach(t => {
+    const key = forMatch(t);
+    if (!MATCH_TABLE.has(key)) MATCH_TABLE.set(key, []);
+    MATCH_TABLE.get(key).push({ song, artists });
+  });
+});
+
+function matchTrack(track) {
+  const options = MATCH_TABLE.get(forMatch(track.title));
+  if (!options) return null;
+  const trackArtists = String(track.artist || "").split(/\s*,\s*/).map(forMatch);
+  const hit = options.find(o => o.artists.some(a => trackArtists.includes(a)));
+  return hit ? hit.song : null;
+}
+
+function parseSpotifyLink(input) {
+  const m = String(input).trim().match(/(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?|spotify:)(playlist|album)[\/:]([A-Za-z0-9]{22})/);
+  return m ? { type: m[1], id: m[2] } : null;
+}
+
+const SPOTIFY_ERRORS = {
+  bad_link: "That doesn't look like a Spotify playlist link. In Spotify, open the playlist, then Share and Copy link to playlist.",
+  not_found: "Couldn't find that playlist. Check the link, and make sure the playlist is public.",
+  setup: "Spotify import isn't set up yet.",
+  default: "Spotify import isn't working right now. Try again later, or add songs from the library.",
+};
+
+let spotifyBusy = false;
+function setSpotifyBusy(busy) {
+  spotifyBusy = busy;
+  $("spotify-url").disabled = busy;
+  $("spotify-btn").disabled = busy;
+  $("spotify-btn").textContent = busy ? "Importing…" : "Import";
+}
+
+$("spotify-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (spotifyBusy) return;
+  const target = parseSpotifyLink($("spotify-url").value);
+  if (!target) { toast(SPOTIFY_ERRORS.bad_link, true); $("spotify-url").focus(); return; }
+  if (!SPOTIFY_WORKER) { toast(SPOTIFY_ERRORS.setup, true); return; }
+
+  setSpotifyBusy(true);
+  let data = null, error = "default";
+  try {
+    const link = `https://open.spotify.com/${target.type}/${target.id}`;
+    const res = await fetch(`${SPOTIFY_WORKER}?url=${encodeURIComponent(link)}`);
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && Array.isArray(body.tracks)) data = body;
+    else error = body.error === "not_found" || body.error === "bad_link" ? body.error : "default";
+  } catch {}
+  setSpotifyBusy(false);
+  if (!data) { toast(SPOTIFY_ERRORS[error], true); return; }
+
+  const found = [];
+  data.tracks.forEach(t => {
+    const song = matchTrack(t);
+    if (song && !found.includes(song)) found.push(song);
+  });
+  if (GOATCOUNTER_CODE) window.goatcounter?.count?.({ path: "/spotify-import", title: "Spotify import", event: true });
+  openSpotifyModal(found, data);
+});
+
+let modalReturnFocus = null;
+function closeSpotifyModal() {
+  $("sp-modal").hidden = true;
+  document.removeEventListener("keydown", modalKeys, true);
+  modalReturnFocus?.focus({ preventScroll: true });
+}
+function modalKeys(e) {
+  if (e.key === "Escape") { e.preventDefault(); closeSpotifyModal(); return; }
+  if (e.key !== "Tab") return;
+  const items = [...$("sp-modal").querySelectorAll("button:not([hidden])")];
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+function openSpotifyModal(found, data) {
+  const name = data.name || (data.type === "album" ? "that album" : "that playlist");
+  const total = data.tracks.length;
+  const fresh = found.filter(s => !playlist.includes(s.code));
+  const summary = $("sp-summary");
+  summary.replaceChildren();
+  const list = $("sp-list");
+  list.replaceChildren();
+
+  if (!found.length) {
+    summary.textContent = `No ULTRAKILL songs found in "${name}".`;
+    $("sp-note").textContent = "Only songs from the game's soundtrack can be imported.";
+    list.hidden = true;
+  } else {
+    const b = document.createElement("b");
+    b.textContent = found.length;
+    summary.append("Found ", b, ` ULTRAKILL song${found.length === 1 ? "" : "s"} in "${name}"`, ` (out of ${total}).`);
+    found.forEach(song => {
+      const li = songRow({ name: song.name, iconId: "i-note", meta: song.level });
+      if (playlist.includes(song.code)) li.classList.add("added");
+      list.append(li);
+    });
+    list.hidden = false;
+    list.scrollTop = 0;
+    const already = found.length - fresh.length;
+    $("sp-note").textContent = playlist.length && already
+      ? `${already} of them ${already === 1 ? "is" : "are"} already in your playlist, so Add skips ${already === 1 ? "it" : "them"}.`
+      : "";
+  }
+
+  const hasPlaylist = playlist.length > 0;
+  $("sp-add").hidden = !found.length || (hasPlaylist && !fresh.length);
+  $("sp-replace").hidden = !found.length || !hasPlaylist;
+  $("sp-cancel").textContent = found.length ? "Cancel" : "OK";
+
+  $("sp-add").onclick = () => {
+    const prev = snapshot();
+    fresh.forEach(s => playlist.push(s.code));
+    selected = playlist.length - 1;
+    closeSpotifyModal();
+    render();
+    scrollToSelected();
+    toast(`Added ${fresh.length} song${fresh.length === 1 ? "" : "s"} from Spotify.`, false, undoable(prev) || { label: "Undo", fn: () => restore(prev) });
+  };
+  $("sp-replace").onclick = () => {
+    const prev = snapshot();
+    closeSpotifyModal();
+    setPlaylist(found.map(s => s.code));
+    toast(`Replaced your playlist with ${found.length} song${found.length === 1 ? "" : "s"} from Spotify.`, false, undoable(prev));
+  };
+  $("sp-cancel").onclick = closeSpotifyModal;
+
+  modalReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : $("spotify-url");
+  $("sp-modal").hidden = false;
+  document.addEventListener("keydown", modalKeys, true);
+  const primary = [$("sp-add"), $("sp-replace"), $("sp-cancel")].find(b => !b.hidden);
+  primary.focus();
+}
+$("sp-modal").addEventListener("click", e => { if (e.target === $("sp-modal")) closeSpotifyModal(); });
 $("home-link").addEventListener("click", e => {
   e.preventDefault();
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
