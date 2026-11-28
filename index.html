@@ -1181,7 +1181,6 @@ function openSpotifyModal(found, data) {
   const total = data.tracks.length;
   // Spotify's embed page only lists the first 100 tracks of a playlist.
   const capped = data.type === "playlist" && total >= 100;
-  const capNote = capped ? "Spotify only lets this site read the first 100 songs of a playlist, so songs after that weren't checked." : "";
   const fresh = found.filter(s => !playlist.includes(s.code));
   const summary = $("sp-summary");
   summary.replaceChildren();
@@ -1190,7 +1189,7 @@ function openSpotifyModal(found, data) {
 
   if (!found.length) {
     summary.textContent = `No ULTRAKILL songs found in "${name}".`;
-    $("sp-note").textContent = capNote || "Only songs from the game's soundtrack can be imported.";
+    $("sp-note").textContent = "Only songs from the game's soundtrack can be imported.";
     list.hidden = true;
   } else {
     const b = document.createElement("b");
@@ -1208,7 +1207,6 @@ function openSpotifyModal(found, data) {
       !playlist.length || !already ? ""
         : !fresh.length ? `${found.length === 1 ? "It's" : `All ${found.length} are`} already in your playlist, so there's nothing new to add. Replace playlist swaps your playlist for ${found.length === 1 ? "this song" : "these songs"}.`
         : `${already} of them ${already === 1 ? "is" : "are"} already in your playlist, so Add skips ${already === 1 ? "it" : "them"}.`,
-      capNote,
     ].filter(Boolean).join(" ");
   }
 
